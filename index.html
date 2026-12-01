@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deutsch-Lernhelfer</title>
+<meta name="description" content="IT- und Büro-Wortschatz lernen: Artikel-Quiz, Karteikarten, Aussprache und KI-Satzkorrektur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Project colour theme: Orange */
+  :root { --bg:#fbf5f1; --accent:#c2410c; --accent-soft:#fde8dc; --line:#efdccf; --accent-2:#d99a00; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1a110d;--surface:#241813;--line:#3d2a20;--accent:#ff8a5c;--accent-soft:#3a2016;--accent-2:#f5c242;color-scheme:dark; } }
+  :root[data-theme="dark"] { --bg:#1a110d;--surface:#241813;--line:#3d2a20;--accent:#ff8a5c;--accent-soft:#3a2016;--accent-2:#f5c242;color-scheme:dark; }
+  .band { background: linear-gradient(120deg, var(--accent-soft), var(--bg) 70%); border-bottom: 1px solid var(--line); }
+  .band .wrap { padding-block: 36px 28px; display: grid; gap: 10px; }
+  .band h1 { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .band .label { color: var(--accent); }
+
+  main { display: grid; gap: 24px; padding-block: 32px; }
+  .intro { display: grid; gap: 10px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button { font: 600 0.9rem var(--font-body); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  .stage { display: grid; gap: 18px; justify-items: center; text-align: center; padding-block: 28px; }
+  .word { font: 700 clamp(2rem, 7vw, 3.2rem) var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .gloss { color: var(--muted); }
+  .articles { display: flex; gap: 10px; }
+  .articles button { font: 700 1.1rem var(--font-display); width: 84px; padding: 12px 0; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .articles button.right { border-color: var(--good); color: var(--good); }
+  .articles button.wrong { border-color: var(--bad); color: var(--bad); }
+  .feedback { min-height: 1.6em; font-weight: 600; }
+  .example { font-style: italic; color: var(--muted); max-width: 46ch; }
+
+  /* gender colours are a common learning aid: der / die / das */
+  .g-der { color: #2f6fb3; } .g-die { color: #b3364a; } .g-das { color: #2f8a4a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g-der { color: #7fb2ec; } :root:not([data-theme="light"]) .g-die { color: #f08a9b; } :root:not([data-theme="light"]) .g-das { color: #7fd398; } }
+  :root[data-theme="dark"] .g-der { color: #7fb2ec; } :root[data-theme="dark"] .g-die { color: #f08a9b; } :root[data-theme="dark"] .g-das { color: #7fd398; }
+
+  .card { width: min(420px, 100%); min-height: 200px; display: grid; place-items: center; gap: 8px; padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+  .boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(420px, 100%); }
+  .box { display: grid; gap: 2px; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+  .box b { font: 700 1.1rem var(--font-display); font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .stats { font: 600 0.85rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://himanisuthar-ai.github.io/">Himani <span>Suthar</span></a>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Sprache / Language">
+        <button type="button" data-setlang="de">DE</button>
+        <button type="button" data-setlang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <section class="band"><div class="wrap">
+    <span class="label">Projekt 2 · JavaScript · Web Speech API · Claude API</span>
+    <h1><span class="de">Deutsch-Lernhelfer</span><span class="en">German Learning Helper</span></h1>
+    <p><span class="de">40 wichtige Wörter für IT und Büro. Übe die Artikel, lerne mit Karteikarten und höre die Aussprache. Der Lernstand wird in deinem Browser gespeichert.</span><span class="en">40 key words for IT and office work. Practise the articles, learn with flashcards and listen to the pronunciation. Your progress is saved in your browser.</span></p>
+  </div></section>
+<main class="wrap">
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="quiz"><span class="de">Artikel-Quiz</span><span class="en">Article quiz</span></button>
+    <button role="tab" aria-selected="false" data-tab="cards"><span class="de">Karteikarten</span><span class="en">Flashcards</span></button>
+    <button role="tab" aria-selected="false" data-tab="list"><span class="de">Wortliste</span><span class="en">Word list</span></button>
+  </div>
+
+  <section class="panel" data-panel="quiz">
+    <div class="stage">
+      <span class="label"><span class="de">Welcher Artikel?</span><span class="en">Which article?</span></span>
+      <div class="word" id="qword"></div>
+      <div class="gloss" id="qgloss"></div>
+      <div class="articles" id="qbtns">
+        <button type="button" data-a="der">der</button><button type="button" data-a="die">die</button><button type="button" data-a="das">das</button>
+      </div>
+      <div class="feedback" id="qfeed" aria-live="polite"></div>
+      <div class="example" id="qex"></div>
+      <div class="row"><button class="btn ghost small" id="qsay" type="button">🔊 <span class="de">Anhören</span><span class="en">Listen</span></button><button class="btn small" id="qnext" type="button"><span class="de">Nächstes Wort</span><span class="en">Next word</span></button></div>
+      <div class="stats" id="qstats"></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="cards" hidden>
+    <div class="stage">
+      <div class="boxes" id="boxes"></div>
+      <p class="note"><span class="de">Leitner-System: Gewusste Karten wandern ein Fach weiter und kommen seltener dran.</span><span class="en">Leitner system: cards you know move one box up and come back less often.</span></p>
+      <button class="card" id="card" type="button" aria-live="polite"></button>
+      <div class="row">
+        <button class="btn ghost" id="cno" type="button"><span class="de">Noch nicht</span><span class="en">Not yet</span></button>
+        <button class="btn" id="cyes" type="button"><span class="de">Gewusst</span><span class="en">Knew it</span></button>
+        <button class="btn ghost small" id="csay" type="button">🔊</button>
+      </div>
+      <button class="btn ghost small" id="creset" type="button"><span class="de">Lernstand zurücksetzen</span><span class="en">Reset progress</span></button>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="list" hidden>
+    <div class="scroll"><table><thead><tr><th>Wort</th><th>Plural</th><th>English</th><th>Beispiel</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <details class="ai">
+    <summary><span class="de">KI-Modus: eigenen Satz korrigieren lassen (optional)</span><span class="en">AI mode: get your own sentence corrected (optional)</span></summary>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <p class="note"><span class="de">Benötigt einen eigenen Anthropic-API-Schlüssel. Der Schlüssel bleibt nur in diesem Browser-Tab.</span><span class="en">Needs your own Anthropic API key. The key stays in this browser tab only.</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off" style="flex:1;min-width:200px"><button class="btn ghost small" id="savekey" type="button"><span class="de">Speichern</span><span class="en">Save</span></button></div>
+      <label class="field" for="sentence"><span class="de">Dein Satz auf Deutsch</span><span class="en">Your sentence in German</span></label>
+      <textarea id="sentence" style="min-height:80px">Ich habe gestern ein Ticket erstellen, weil der Drucker ist kaputt.</textarea>
+      <button class="btn" id="airun" type="button" style="justify-self:start"><span class="de">Satz prüfen</span><span class="en">Check sentence</span></button>
+      <div class="ai-out" id="aiout"></div>
+    </div>
+  </details>
+</main>
+
+<footer class="footer"><div class="wrap"><span>© 2026 Himani Suthar</span><a href="https://github.com/himanisuthar-ai/deutsch-lernhelfer">Code auf GitHub</a></div></footer>
+
+<script type="module">
+import { setupChrome, setupAiBox } from "./claude.js";
+import { WORDS } from "./words.js";
+
+setupChrome();
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } },
+};
+
+// Pronunciation with the browser's built-in German voice.
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE"; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+// Tabs
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.tab; });
+}));
+
+// ---------- Article quiz ----------
+let stats = store.get("quizStats", { right: 0, total: 0 });
+let current;
+function nextQuiz() {
+  current = WORDS[Math.floor(Math.random() * WORDS.length)];
+  $("qword").textContent = current[1];
+  $("qgloss").textContent = current[3];
+  $("qfeed").textContent = ""; $("qex").textContent = "";
+  document.querySelectorAll("#qbtns button").forEach((b) => { b.className = ""; b.disabled = false; });
+}
+function showStats() {
+  const pct = stats.total ? Math.round((stats.right / stats.total) * 100) : 0;
+  $("qstats").textContent = `${stats.right} / ${stats.total} · ${pct}%`;
+}
+document.querySelectorAll("#qbtns button").forEach((b) => b.addEventListener("click", () => {
+  const ok = b.dataset.a === current[0];
+  stats.total++; if (ok) stats.right++; store.set("quizStats", stats);
+  document.querySelectorAll("#qbtns button").forEach((x) => { x.disabled = true; if (x.dataset.a === current[0]) x.className = "right"; });
+  if (!ok) b.className = "wrong";
+  $("qfeed").innerHTML = `${ok ? "✓ Richtig!" : "✗ Leider falsch."} <span class="g-${current[0]}">${current[0]} ${current[1]}</span> · ${current[2]}`;
+  $("qex").textContent = current[4];
+  say(`${current[0]} ${current[1]}`);
+  showStats();
+}));
+$("qnext").addEventListener("click", nextQuiz);
+$("qsay").addEventListener("click", () => say(`${current[0]} ${current[1]}`));
+nextQuiz(); showStats();
+
+// ---------- Flashcards (Leitner boxes 1–5) ----------
+let boxes = store.get("leitner", {}); // word -> box number
+let card, flipped = false;
+const boxOf = (w) => boxes[w] || 1;
+function pickCard() {
+  // Lower boxes are picked more often: weight = 6 - box
+  const pool = WORDS.flatMap((w) => Array(6 - boxOf(w[1])).fill(w));
+  card = pool[Math.floor(Math.random() * pool.length)];
+  flipped = false; drawCard();
+}
+function drawCard() {
+  $("card").innerHTML = flipped
+    ? `<span class="word g-${card[0]}" style="font-size:1.8rem">${card[0]} ${card[1]}</span><span class="gloss">${card[2]}</span><span class="example">${card[4]}</span>`
+    : `<span class="word" style="font-size:1.8rem">${card[3]}</span><span class="note"><span class="de">Tippen zum Umdrehen</span><span class="en">Tap to flip</span></span>`;
+}
+function drawBoxes() {
+  const counts = [1, 2, 3, 4, 5].map((n) => WORDS.filter((w) => boxOf(w[1]) === n).length);
+  $("boxes").innerHTML = counts.map((c, i) => `<div class="box"><span class="label">Fach ${i + 1}</span><b>${c}</b></div>`).join("");
+}
+$("card").addEventListener("click", () => { flipped = !flipped; drawCard(); if (flipped) say(`${card[0]} ${card[1]}`); });
+$("cyes").addEventListener("click", () => { boxes[card[1]] = Math.min(5, boxOf(card[1]) + 1); store.set("leitner", boxes); drawBoxes(); pickCard(); });
+$("cno").addEventListener("click", () => { boxes[card[1]] = 1; store.set("leitner", boxes); drawBoxes(); pickCard(); });
+$("csay").addEventListener("click", () => say(`${card[0]} ${card[1]}`));
+$("creset").addEventListener("click", () => { boxes = {}; store.set("leitner", boxes); drawBoxes(); pickCard(); });
+drawBoxes(); pickCard();
+
+// ---------- Word list ----------
+$("tbody").innerHTML = WORDS.map((w) => `<tr><td><b class="g-${w[0]}">${w[0]}</b> ${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td><td>${w[4]}</td></tr>`).join("");
+
+// ---------- AI sentence check ----------
+setupAiBox({
+  keyInput: $("key"), saveBtn: $("savekey"), runBtn: $("airun"), output: $("aiout"),
+  buildRequest: () => ({
+    system: "Du bist eine geduldige Deutschlehrerin für Lernende auf Niveau B1. Antworte kurz und einfach.",
+    prompt: `Prüfe diesen Satz. Gib aus:\n1. Den korrigierten Satz\n2. Jeden Fehler mit einer kurzen Erklärung auf Deutsch (einfache Sprache) und auf Englisch in Klammern\n3. Einen ähnlichen Übungssatz\nWenn der Satz richtig ist, sage das und gib eine natürlichere Variante.\n\nSatz: ${$("sentence").value}`,
+    maxTokens: 1200,
+  }),
+});
+</script>
+</body>
+</html>
